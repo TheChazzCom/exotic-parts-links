@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Edit links | Exotic Specialty Parts</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="../img/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700&family=Inter:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#1b1a1a;color-scheme:dark}
+body{margin:auto;max-width:720px;padding:16px 16px 110px;color:#fff;font:16px/1.4 Inter,system-ui,sans-serif}
+h1,h2{font:700 22px/1.2 Archivo,Inter,sans-serif;font-stretch:112%;margin:0}
+.logo{width:150px;display:block;margin-bottom:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+button,.b{font:600 16px Inter,sans-serif;color:#fff;background:#353333;border:0;min-height:46px;padding:0 16px;cursor:pointer;display:inline-grid;place-items:center;text-decoration:none}
+button:hover{background:#474444}button.r{background:#c8101a}button.r:hover{background:#e01520}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid #3a3838;padding:10px 0}
+.row.off .txt,.row.off .pic{opacity:.45}
+.pic{width:64px;height:64px;object-fit:cover;background:#353333;display:block}
+.txt{background:none;text-align:left;justify-items:start;padding:0;display:grid;align-content:center;place-items:center start;min-height:64px}.txt:hover{background:none;text-decoration:underline}
+.txt small{display:block;font-weight:400;font-size:14px;color:#c9c6c6}
+.mv{display:flex}.mv button{width:44px;padding:0;background:none;font-size:20px}
+.bar{position:fixed;inset:auto 0 0;background:#282727;padding:12px 16px max(12px,env(safe-area-inset-bottom));z-index:2}
+.bar div{max-width:688px;margin:auto;display:flex;gap:10px;align-items:center}.bar p{margin:0;flex:1;font-size:15px}
+dialog{border:0;background:#282727;color:#fff;width:min(560px,100vw);max-width:100vw;padding:20px;max-height:100dvh}dialog::backdrop{background:#000b}
+label{display:block;margin-top:14px;font-weight:600;font-size:15px}
+input:not([type=checkbox]),select{width:100%;min-height:48px;margin-top:6px;background:#1b1a1a;color:#fff;border:1px solid #6b6868;padding:0 12px;font:16px Inter,sans-serif}
+input[type=file]{padding:10px}
+label.c{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin-top:6px}label.c input{width:22px;height:22px;accent-color:#ed1c24}
+.act{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.act .d{margin-left:auto;background:none;color:#ff8a8e}
+#prev{width:120px;height:120px;object-fit:cover;background:#353333;margin-top:10px;display:block}
+.msg{color:#ff9a9e;min-height:1.4em;margin:12px 0 0}
+</style></head><body>
+<img class="logo" src="../img/logo-white.png" alt="Exotic Specialty Parts">
+<section id="login" hidden><h1>Edit your links</h1>
+<p>We’ll email a 6-digit code to the ESP inbox. You stay signed in on this device for 90 days.</p>
+<button class="r" id="send">Email me a code</button>
+<form id="cf" hidden><label>Code from the email<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" required></label><div class="act"><button class="r">Sign in</button></div></form>
+<p class="msg" id="lm" role="alert"></p></section>
+<section id="edit" hidden><div class="top"><h1>Your links</h1><button id="add">Add a link</button></div>
+<div id="list"></div><div class="act"><a class="b" href="../" target="_blank">View page</a><button id="out">Sign out</button></div>
+<div class="bar"><div><p id="st" role="status"></p><button id="undo">Discard</button><button class="r" id="pub">Publish</button></div></div></section>
+<dialog id="dlg"><form method="dialog" id="f"><h2 id="dt"></h2>
+<label>Title<input id="title" maxlength="60" required></label>
+<label>Car or short note<input id="sub" maxlength="60"></label>
+<label>Web address<input id="url" maxlength="1000" required placeholder="https://" autocapitalize="off" spellcheck="false"></label>
+<label>Label<select id="tag"><option value="">None</option><option>Guide</option><option>Video</option><option>PDF</option><option>Tool</option><option>Shop</option><option>New</option></select></label>
+<label>Picture<input type="file" id="file" accept="image/*"></label><img id="prev" alt="Picture preview">
+<label class="c"><input type="checkbox" id="wide">Double-width tile</label><label class="c"><input type="checkbox" id="hiddenx">Hide from the page</label>
+<p class="msg" id="fm" role="alert"></p>
+<div class="act"><button class="r" value="ok">Done</button><button type="button" id="cancel">Cancel</button><button type="button" class="d" id="del">Remove link</button></div></form></dialog>
+<script>
+const API='https://script.google.com/macros/s/AKfycbz8tkAiwA9MesrqI42chIndEU50Mp0DlVXHWUPnxQ_MyEUEBcpcZz1WN2WiJCz0m-cG7Q/exec',$=i=>document.getElementById(i);let token=localStorage.espAdmin||'',rev=0,links=[],saved='',cur=-1,img='';
+const src=i=>i&&i.startsWith('img/')?'../'+i:i||'';
+async function call(o){const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)});const d=await r.json();if(d.error)throw Object.assign(new Error(d.error),{code:d.code});return d}
+function busy(b,on,t){b.disabled=on;if(t)b.textContent=t}
+function signedOut(m){localStorage.removeItem('espAdmin');token='';$('edit').hidden=true;$('login').hidden=false;$('lm').textContent=m||''}
+async function load(){
+  let d=await fetch(API+'?api=links',{credentials:'omit'}).then(r=>r.json());
+  if(!d.links)d={rev:0,links:(await fetch('../links.json').then(r=>r.json())).links};
+  rev=d.rev;links=d.links;saved=JSON.stringify(links);$('login').hidden=true;$('edit').hidden=false;draw()}
+function draw(){
+  $('list').replaceChildren(...links.map((l,i)=>{
+    const r=document.createElement('div');r.className='row'+(l.hidden?' off':'');
+    const p=document.createElement(l.img?'img':'div');p.className='pic';if(l.img){p.src=src(l.img);p.alt=''}
+    const t=document.createElement('button');t.className='txt';t.textContent=l.title;const s=document.createElement('small');s.textContent=[l.sub,l.tag,l.hidden?'Hidden':''].filter(Boolean).join(' · ');t.append(s);t.onclick=()=>open(i);
+    const m=document.createElement('div');m.className='mv';[['↑',-1,'up'],['↓',1,'down']].forEach(([c,n,w])=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-label','Move '+l.title+' '+w);b.disabled=!links[i+n];b.onclick=()=>{[links[i],links[i+n]]=[links[i+n],links[i]];draw()};m.append(b)});
+    r.append(p,t,m);return r}));
+  const ch=JSON.stringify(links)!==saved;$('pub').disabled=$('undo').disabled=!ch;$('st').textContent=ch?'Changes not published yet':'Everything is published'}
+function open(i){cur=i;const l=links[i]||{};$('dt').textContent=i<0?'Add a link':'Edit link';for(const k of['title','sub','url'])$(k).value=l[k]||'';$('tag').value=l.tag||'';$('wide').checked=!!l.wide;$('hiddenx').checked=!!l.hidden;$('file').value='';$('fm').textContent='';$('del').hidden=i<0;img=l.img||'';pic();$('dlg').showModal()}
+function pic(){$('prev').hidden=!img;if(img)$('prev').src=src(img)}
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('fm').textContent='';try{const b=await createImageBitmap(f);let sw=b.width,sh=b.height;if(sw>sh*1.6)sw=sh*1.6;if(sh>sw)sh=sw;
+  let size=480,q=.75,u;do{const c=document.createElement('canvas');c.width=size;c.height=Math.round(size*sh/sw);const x=c.getContext('2d');x.fillStyle='#353333';x.fillRect(0,0,c.width,c.height);x.drawImage(b,(b.width-sw)/2,(b.height-sh)/2,sw,sh,0,0,c.width,c.height);u=c.toDataURL('image/webp',q);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',q);size=Math.round(size*.85);q-=.05}while(u.length>24000&&size>120);img=u;pic()}catch(x){$('fm').textContent='That picture could not be read. Try a JPG or PNG.'}};
+$('f').onsubmit=e=>{e.preventDefault();let u=$('url').value.trim();if(!/^(https?:\/\/|mailto:|tel:|\/)/i.test(u))u='https://'+u;
+  if(!/^(https?:\/\/[^\s]+\.[^\s]+|mailto:\S+@\S+|tel:[+\d][\d\s()-]+|\/(?!\/)\S*)$/i.test(u)){$('fm').textContent='Check the web address.';return}
+  const l={title:$('title').value.trim(),sub:$('sub').value.trim(),url:u,tag:$('tag').value,img};if(!l.title){$('fm').textContent='Add a title.';return}
+  if($('wide').checked)l.wide=true;if($('hiddenx').checked)l.hidden=true;cur<0?links.unshift(l):links[cur]=l;$('dlg').close();draw()};
+$('cancel').onclick=()=>$('dlg').close();$('del').onclick=()=>{links.splice(cur,1);$('dlg').close();draw()};
+$('add').onclick=()=>open(-1);$('undo').onclick=()=>{links=JSON.parse(saved);draw()};
+$('pub').onclick=async()=>{busy($('pub'),true,'Publishing…');try{const d=await call({action:'save',token,rev,links});rev=d.rev;saved=JSON.stringify(links);$('pub').textContent='Publish';draw();$('st').textContent='Published. Your page is updated.'}catch(e){$('pub').textContent='Publish';$('pub').disabled=false;if(e.code==='auth')signedOut('Please sign in again. Your changes were not published.');else $('st').textContent=e.message}};
+$('send').onclick=async()=>{busy($('send'),true,'Sending…');$('lm').textContent='';try{await call({action:'code'});$('cf').hidden=false;$('code').focus()}catch(e){$('lm').textContent=e.message}busy($('send'),false,'Email me a new code')};
+$('cf').onsubmit=async e=>{e.preventDefault();$('lm').textContent='';try{const d=await call({action:'login',code:$('code').value.trim()});token=localStorage.espAdmin=d.token;$('code').value='';await load()}catch(x){$('lm').textContent=x.message}};
+$('out').onclick=async()=>{const t=token;signedOut();call({action:'logout',token:t}).catch(()=>{})};
+addEventListener('beforeunload',e=>{if(!$('edit').hidden&&JSON.stringify(links)!==saved)e.preventDefault()});
+(async()=>{if(!token)return signedOut();try{await call({action:'check',token});await load()}catch(e){signedOut(e.code==='auth'?'':'Could not reach the editor. Check your connection and try again.')}})();
+</script></body></html>
