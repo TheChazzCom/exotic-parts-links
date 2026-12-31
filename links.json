@@ -1,14 +1,18 @@
 {"rev":0,"links":[
 {"title":"Window Switch Repair","sub":"Ferrari F430 / Maserati Gran Sport","url":"/window-switch/","tag":"Guide","img":"img/window-switch.webp","wide":true},
+{"title":"F1 Auto Button Repair","sub":"Ferrari F430","url":"/f430-auto-button/","tag":"Guide","img":"img/f430-auto.webp"},
 {"title":"Sun Visor Repair","sub":"Ferrari 360 / 550 / 575","url":"/visor-sleeve/","tag":"Guide","img":"img/visor-550.webp"},
 {"title":"Sun Visor Repair","sub":"Ferrari 360","url":"https://www.dropbox.com/scl/fi/irayu81vpqousbjpz9281/360Viz.pdf?rlkey=60z1lr9ju95bfsdbccovb6u5o&e=1&dl=0","tag":"PDF","img":"img/visor-360.webp","hidden":true},
 {"title":"Sun Visor (older video)","sub":"Ferrari 360","url":"https://www.youtube.com/watch?v=_6OEKVnfFo4","tag":"Video","img":"img/visor-360-video.webp","hidden":true},
 {"title":"Sun Visor Repair","sub":"Maserati GranTurismo","url":"/gt-visor-clips/","tag":"Guide","img":"img/visor-granturismo.webp"},
+{"title":"Window Switch Tabs","sub":"Maserati GranTurismo","url":"/gt-window-tabs/","tag":"Guide","img":"img/gt-window.webp"},
 {"title":"Soft Top Elastic Repair","sub":"Ferrari 360 / F430 Spider","url":"/roof-elastic/","tag":"Guide","img":"img/top-elastic.webp"},
 {"title":"Soft Top Straps","sub":"Ferrari F355","url":"/f355-straps/","tag":"Guide","img":"img/f355-straps.webp"},
 {"title":"Shift Paddle Repair","sub":"Ferrari California T / 488 / F8","url":"/paddle-repair/","tag":"Guide","img":"img/paddle.webp"},
 {"title":"Headlight Adjuster","sub":"Ferrari 360","url":"/headlight-adjuster/","tag":"Guide","img":"img/headlight.webp"},
+{"title":"Screen and Clock Gear","sub":"Rolls-Royce Phantom / Ghost","url":"/rolls-screen-gear/","tag":"Guide","img":"img/rolls-screen.webp"},
 {"title":"Brake Port Install","sub":"Audi R8","url":"/r8-brake-port/","tag":"Guide","img":"img/r8-port.webp"},
+{"title":"Radio Button Repair","sub":"Porsche 997 / 987 PCM 2.1","url":"/porsche-radio-buttons/","tag":"Guide","img":"img/porsche-pcm.webp"},
 {"title":"Camera Mount","sub":"Mercedes-AMG GT","url":"/gt-gopro-mount/","tag":"Guide","img":"img/camera-mount.webp"},
 {"title":"Timing Chain Tensioner","sub":"Honda S2000 F20C / F22C","url":"/s2000-tensioner/","tag":"Guide","img":"img/s2000-tct.webp"},
 {"title":"Wheel Offset Calculator","sub":"Honda S2000","url":"https://www.thechazz.com/4567","tag":"Tool","img":"img/wheel.svg"}
